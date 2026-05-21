@@ -1,0 +1,38 @@
+{
+  "name": "baileys-cli",
+  "module": "src/cli/index.ts",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "bwa": "./src/cli/index.ts",
+    "bwa-daemon": "./src/daemon.ts"
+  },
+  "scripts": {
+    "db:generate": "bunx drizzle-kit generate && bun scripts/bundle-migrations.ts",
+    "db:bundle": "bun scripts/bundle-migrations.ts",
+    "typecheck": "bunx tsc --noEmit",
+    "test": "bun test",
+    "format": "bunx biome format --write",
+    "lint": "bunx biome lint",
+    "check": "bunx biome check --write",
+    "build": "bun scripts/bundle-migrations.ts && bun build --compile --outfile=bin/bwa src/cli/index.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.15",
+    "@types/bun": "latest",
+    "@types/qrcode-terminal": "^0.12.2",
+    "drizzle-kit": "^0.31.10"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc12",
+    "drizzle-orm": "^0.45.2",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "trustedDependencies": [
+    "@whiskeysockets/baileys",
+    "protobufjs"
+  ]
+}
